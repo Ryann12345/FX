@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间循环：永恒之夜</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- 游戏容器 -->
+    <div id="game-container">
+        
+        <!-- 顶部状态栏 -->
+        <header id="top-bar">
+            <div id="game-title">时间循环：永恒之夜</div>
+            <div id="time-display">
+                <span id="time-period">夜晚</span>
+                <span id="time-value">23:00</span>
+                <span id="cycle-counter">第 1 次循环</span>
+            </div>
+            <div id="game-controls">
+                <button id="btn-save" class="control-btn">存档</button>
+                <button id="btn-load" class="control-btn">读档</button>
+                <button id="btn-menu" class="control-btn">菜单</button>
+            </div>
+        </header>
+
+        <!-- 主游戏区域 -->
+        <main id="main-area">
+            <!-- 左侧导航 -->
+            <aside id="left-panel">
+                <div id="scene-map" class="panel">
+                    <h3>场景地图</h3>
+                    <div id="room-list" class="room-nav"></div>
+                </div>
+                <div id="npc-panel" class="panel">
+                    <h3>当前NPC</h3>
+                    <div id="npc-info"></div>
+                </div>
+            </aside>
+
+            <!-- 中央游戏视图 -->
+            <section id="center-view">
+                <div id="scene-view">
+                    <div id="scene-description" class="scene-text"></div>
+                    <div id="scene-objects" class="object-list"></div>
+                </div>
+                
+                <!-- 对话/行动日志 -->
+                <div id="log-area">
+                    <div id="action-log"></div>
+                    <div id="input-area">
+                        <input type="text" id="command-input" placeholder="输入行动指令...">
+                        <button id="btn-execute">执行</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧面板 -->
+            <aside id="right-panel">
+                <div id="panel-tabs">
+                    <button class="tab-btn active" data-tab="inventory">背包</button>
+                    <button class="tab-btn" data-tab="evidence">证据</button>
+                    <button class="tab-btn" data-tab="clue-wall">线索墙</button>
+                    <button class="tab-btn" data-tab="interrogate">审问</button>
+                </div>
+                
+                <div id="tab-contents">
+                    <!-- 背包 -->
+                    <div id="inventory-tab" class="tab-content active">
+                        <div id="inventory-slots"></div>
+                        <div id="craft-area">
+                            <h4>道具合成</h4>
+                            <div class="craft-slots">
+                                <div class="craft-slot" data-slot="0"></div>
+                                <div class="craft-slot" data-slot="1"></div>
+                            </div>
+                            <button id="btn-craft">合成</button>
+                            <button id="btn-dismantle">拆解</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 证据 -->
+                    <div id="evidence-tab" class="tab-content">
+                        <div id="evidence-list"></div>
+                    </div>
+                    
+                    <!-- 线索墙 -->
+                    <div id="clue-wall-tab" class="tab-content">
+                        <div id="clue-board"></div>
+                        <div id="clue-connections"></div>
+                    </div>
+                    
+                    <!-- 审问 -->
+                    <div id="interrogate-tab" class="tab-content">
+                        <div id="interrogate-target">选择审问目标</div>
+                        <div id="interrogate-options"></div>
+                        <div id="interrogate-response"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 模态框 -->
+        <div id="modal-overlay" class="hidden">
+            <div id="modal-content">
+                <div id="modal-header">
+                    <h2 id="modal-title"></h2>
+                    <button id="modal-close">&times;</button>
+                </div>
+                <div id="modal-body"></div>
+                <div id="modal-footer"></div>
+            </div>
+        </div>
+
+        <!-- 结局画面 -->
+        <div id="ending-screen" class="hidden">
+            <div id="ending-content">
+                <h1 id="ending-title"></h1>
+                <p id="ending-description"></p>
+                <button id="btn-restart">重新开始</button>
+                <button id="btn-continue">继续探索</button>
+            </div>
+        </div>
+
+        <!-- 开始画面 -->
+        <div id="start-screen">
+            <div id="start-content">
+                <h1>时间循环：永恒之夜</h1>
+                <p class="subtitle">一场发生在古老庄园中的连环谋杀案</p>
+                <p class="description">
+                    你被困在2026年4月28日的夜晚。<br>
+                    无论你做什么，时间都会在午夜重置。<br>
+                    找出真相，打破循环。
+                </p>
+                <div id="start-buttons">
+                    <button id="btn-new-game">开始新游戏</button>
+                    <button id="btn-load-game">读取存档</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="state-machine.js"></script>
+    <script src="time-system.js"></script>
+    <script src="room-system.js"></script>
+    <script src="npc-system.js"></script>
+    <script src="inventory-system.js"></script>
+    <script src="evidence-system.js"></script>
+    <script src="dialogue-system.js"></script>
+    <script src="interrogate-system.js"></script>
+    <script src="clue-wall-system.js"></script>
+    <script src="event-system.js"></script>
+    <script src="ending-system.js"></script>
+    <script src="save-system.js"></script>
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
