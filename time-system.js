@@ -262,3 +262,9 @@ class TimeSystem {
 
 // 创建全局时间系统实例
 const timeSystem = new TimeSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.timeSystem = timeSystem;
+    window.TimeSystem = TimeSystem;
+}

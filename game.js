@@ -11,19 +11,27 @@ class Game {
         console.log('时间循环：永恒之夜 - 游戏初始化中...');
 
         try {
+            // 先检查并挂载所有全局变量
+            this.ensureGlobals();
+
             // 检查所有依赖
+            console.log('检查依赖...');
             if (!this.checkDependencies()) {
-                throw new Error('缺少必要的游戏依赖');
+                throw new Error('缺少必要的游戏依赖，请检查控制台输出');
             }
 
+            console.log('依赖检查通过！');
+
             // 初始化状态机
+            console.log('初始化状态机...');
             stateMachine.initialize();
 
-            // 初始化UI
+            // 初始化UI（包括事件绑定）
+            console.log('初始化UI...');
             uiSystem.initialize();
 
             this.initialized = true;
-            console.log('游戏初始化完成！');
+            console.log('✅ 游戏初始化完成！');
 
             // 检查是否有存档
             const latestSave = saveSystem.getLatestSave();
@@ -32,9 +40,36 @@ class Game {
             }
 
         } catch (error) {
-            console.error('游戏初始化失败:', error);
-            this.showErrorMessage('游戏初始化失败: ' + error.message);
+            console.error('❌ 游戏初始化失败:', error);
+            // 尝试显示错误消息
+            try {
+                if (typeof uiSystem !== 'undefined') {
+                    uiSystem.showModal('初始化失败', 
+                        `<div style="color: var(--danger); padding: 10px;">
+                            <p><strong>错误:</strong> ${error.message}</p>
+                            <p style="font-size: 12px; margin-top: 10px;">请按F12打开控制台查看详细错误信息</p>
+                        </div>`,
+                        [{ text: '确定', action: () => uiSystem.closeModal(), primary: true }]
+                    );
+                }
+            } catch (e) {
+                console.error('无法显示错误消息:', e);
+            }
         }
+    }
+
+    // 确保所有全局变量已挂载
+    ensureGlobals() {
+        console.log('确保全局变量已挂载...');
+        
+        // 检查并确保GameData挂载
+        if (typeof window.GameData === 'undefined' && typeof GameData !== 'undefined') {
+            window.GameData = GameData;
+            console.log('手动挂载 GameData 到 window');
+        }
+        
+        // 其他全局变量由各自的文件负责挂载
+        console.log('全局变量检查完成');
     }
 
     // 检查依赖
@@ -56,11 +91,22 @@ class Game {
             'uiSystem'
         ];
 
+        const missing = [];
         for (const dep of required) {
-            if (typeof window[dep] === 'undefined') {
+            // 同时检查window属性和全局变量
+            const exists = (typeof window[dep] !== 'undefined') || 
+                          (typeof eval(dep) !== 'undefined');
+            if (!exists) {
+                missing.push(dep);
                 console.error('缺少依赖:', dep);
-                return false;
+            } else {
+                console.log('依赖已加载:', dep);
             }
+        }
+
+        if (missing.length > 0) {
+            console.error('缺少的依赖:', missing);
+            return false;
         }
 
         return true;

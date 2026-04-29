@@ -442,3 +442,9 @@ class InventorySystem {
 
 // 创建全局背包系统实例
 const inventorySystem = new InventorySystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.inventorySystem = inventorySystem;
+    window.InventorySystem = InventorySystem;
+}

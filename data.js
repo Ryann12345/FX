@@ -1349,7 +1349,12 @@ const GameData = {
     }
 };
 
-// 导出数据供其他模块使用
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.GameData = GameData;
+}
+
+// Node.js环境导出
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = GameData;
 }

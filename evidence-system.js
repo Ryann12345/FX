@@ -418,3 +418,9 @@ class EvidenceSystem {
 
 // 创建全局证据系统实例
 const evidenceSystem = new EvidenceSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.evidenceSystem = evidenceSystem;
+    window.EvidenceSystem = EvidenceSystem;
+}

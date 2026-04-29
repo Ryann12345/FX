@@ -382,3 +382,9 @@ class EventSystem {
 
 // 创建全局事件系统实例
 const eventSystem = new EventSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.eventSystem = eventSystem;
+    window.EventSystem = EventSystem;
+}
