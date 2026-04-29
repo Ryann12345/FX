@@ -398,3 +398,9 @@ class NPCSystem {
 
 // 创建全局NPC系统实例
 const npcSystem = new NPCSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.npcSystem = npcSystem;
+    window.NPCSystem = NPCSystem;
+}

@@ -1533,3 +1533,9 @@ class UISystem {
 
 // 创建全局UI系统实例
 const uiSystem = new UISystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.uiSystem = uiSystem;
+    window.UISystem = UISystem;
+}

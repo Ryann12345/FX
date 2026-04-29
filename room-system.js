@@ -403,3 +403,9 @@ class RoomSystem {
 
 // 创建全局房间系统实例
 const roomSystem = new RoomSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.roomSystem = roomSystem;
+    window.RoomSystem = RoomSystem;
+}

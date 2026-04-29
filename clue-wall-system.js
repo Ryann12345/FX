@@ -404,3 +404,9 @@ class ClueWallSystem {
 
 // 创建全局线索墙系统实例
 const clueWallSystem = new ClueWallSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.clueWallSystem = clueWallSystem;
+    window.ClueWallSystem = ClueWallSystem;
+}

@@ -309,3 +309,9 @@ class DialogueSystem {
 
 // 创建全局对话系统实例
 const dialogueSystem = new DialogueSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.dialogueSystem = dialogueSystem;
+    window.DialogueSystem = DialogueSystem;
+}

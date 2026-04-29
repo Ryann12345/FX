@@ -365,3 +365,9 @@ class SaveSystem {
 
 // 创建全局存档系统实例
 const saveSystem = new SaveSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.saveSystem = saveSystem;
+    window.SaveSystem = SaveSystem;
+}

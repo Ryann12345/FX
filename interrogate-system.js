@@ -345,3 +345,9 @@ class InterrogateSystem {
 
 // 创建全局审问系统实例
 const interrogateSystem = new InterrogateSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.interrogateSystem = interrogateSystem;
+    window.InterrogateSystem = InterrogateSystem;
+}

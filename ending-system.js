@@ -356,3 +356,9 @@ class EndingSystem {
 
 // 创建全局结局系统实例
 const endingSystem = new EndingSystem();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.endingSystem = endingSystem;
+    window.EndingSystem = EndingSystem;
+}

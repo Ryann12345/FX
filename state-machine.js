@@ -783,3 +783,9 @@ class StateMachine {
 
 // 创建全局状态机实例
 const stateMachine = new StateMachine();
+
+// 浏览器环境挂载到window
+if (typeof window !== 'undefined') {
+    window.stateMachine = stateMachine;
+    window.StateMachine = StateMachine;
+}
